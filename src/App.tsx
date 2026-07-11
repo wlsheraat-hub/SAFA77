@@ -6,13 +6,25 @@ import MusicPlayer from "./components/MusicPlayer";
 import { Sparkles, ArrowLeft, ShieldAlert } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
+const DEFAULT_CONFIG: AppConfig = {
+  profileTitle: "شاهر",
+  profileImage: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=80",
+  description: "نورتو صفحات ازعم واحد من اونريه عصابات ماجيك سيتي اونر عصابه بلاك ليست رساله سريعه للمبعوصين نعلو ولا يعلا علينا وخليكم مبعوصين \nSAFA7 30851 ON_TOOP",
+  backgroundImage: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80",
+  musicUrl: "https://www.youtube.com/watch?v=rolD6KVBBO8",
+  musicTitle: "موسيقى الواجهة الرسمية",
+  tiktokUrl: "https://www.tiktok.com/@tiktok",
+  steamUrl: "https://steamcommunity.com/",
+  discordUrl: "https://discord.gg/"
+};
+
 export default function App() {
-  const [config, setConfig] = useState<AppConfig | null>(null);
+  const [config, setConfig] = useState<AppConfig>(DEFAULT_CONFIG);
   const [view, setView] = useState<"visitor" | "admin">("visitor");
   const [token, setToken] = useState<string>("");
   const [autoPlayMusic, setAutoPlayMusic] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
   // Generate stable custom embers/sparks for performance-friendly background fire
   const embers = useMemo(() => {
@@ -107,17 +119,6 @@ export default function App() {
   const toggleView = () => {
     setView(view === "visitor" ? "admin" : "visitor");
   };
-
-  if (isLoading || !config) {
-    return (
-      <div id="loading-spinner" className="min-h-screen bg-[#030014] flex items-center justify-center direction-rtl">
-        <div className="text-center space-y-4">
-          <div className="w-12 h-12 rounded-full border-4 border-t-violet-500 border-violet-500/20 animate-spin mx-auto"></div>
-          <p className="text-violet-400 font-bold text-sm">جاري تحميل منصة شاهر الحسابات...</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="relative min-h-screen w-full select-none overflow-x-hidden flex flex-col justify-between">
